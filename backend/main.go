@@ -103,7 +103,7 @@ func main() {
 	// Go does not know this extension, and browsers want the right type.
 	_ = mime.AddExtensionType(".webmanifest", "application/manifest+json")
 	if info, err := os.Stat(frontendDir); err == nil && info.IsDir() {
-		r.Handle("/*", http.FileServer(http.Dir(frontendDir)))
+		r.Handle("/*", handlers.ForSearchEngines(http.FileServer(http.Dir(frontendDir))))
 	} else {
 		log.Printf("No web app found at %s, serving the API only", frontendDir)
 	}

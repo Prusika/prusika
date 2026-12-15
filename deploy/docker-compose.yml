@@ -42,6 +42,8 @@ services:
       # true or false: this decides, and the admin area cannot change it.
       ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      # Set: robots.txt, sitemap.xml and the canonical address for search engines.
+      PUBLIC_URL: ${PUBLIC_URL:-}
       # Shown in the admin overview.
       RACKLOG_VERSION: ${RACKLOG_VERSION:-}
       # The backups, read-only, for the time of the last one in the admin overview.

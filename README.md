@@ -178,6 +178,7 @@ different backend.
 | `RACKLOG_VERSION`    | Version shown in the admin overview                  | `dev`             |
 | `BACKUP_DIR_IN_APP`  | Backup folder (read-only) for the last backup time   |                   |
 | `COOKIE_SECURE`      | `true` when served over HTTPS                        | `false`           |
+| `PUBLIC_URL`         | Address like `https://racklog.example.com`; serves `robots.txt` and `sitemap.xml` for search engines | empty |
 | `DB_DRIVER`          | Database driver, use `postgres`                      | `sqlite3`         |
 | `DB_SOURCE`          | Database connection string                           |                   |
 | `PORT`               | Port the API listens on                              | `8080`            |

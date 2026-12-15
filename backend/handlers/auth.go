@@ -69,6 +69,10 @@ var (
 	// backupDir is where the backup container writes its dumps, read-only.
 	backupDir  string
 	trustProxy bool
+	// publicURL is the address visitors reach RackLog at, or empty. See site.go.
+	publicURL string
+	// publicURLError is what is wrong with PUBLIC_URL, for ValidateConfig.
+	publicURLError error
 )
 
 func init() {
@@ -91,6 +95,7 @@ func LoadConfig() {
 	lastRegistrationOpen.Store(nil)
 	secureCookies = os.Getenv("COOKIE_SECURE") == "true"
 	trustProxy = os.Getenv("TRUST_PROXY") == "true"
+	publicURL, publicURLError = parsePublicURL(os.Getenv("PUBLIC_URL"))
 }
 
 // ValidateConfig reports whether the settings are usable. There is
@@ -99,7 +104,7 @@ func ValidateConfig() error {
 	if len(jwtSecret) < minJWTSecretLength {
 		return fmt.Errorf("JWT_SECRET must be at least %d characters long", minJWTSecretLength)
 	}
-	return nil
+	return publicURLError
 }
 
 // EnsureFirstUser creates the first user from ADMIN_EMAIL and ADMIN_PASS when
