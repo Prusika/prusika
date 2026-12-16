@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { isRackLogServer, normalizeServerUrl, serverUrl } from './server'
+import { isPrusikaServer, normalizeServerUrl, serverUrl } from './server'
 import { Button, Icon, Notice, TextField } from './ui'
 
 export interface ServerSetupProps {
@@ -9,7 +9,7 @@ export interface ServerSetupProps {
 }
 
 /**
- * Asks which RackLog server the native app talks to. The browser never sees
+ * Asks which Prusika server the native app talks to. The browser never sees
  * this: there the app is served by its server.
  */
 export function ServerSetup({ onChosen, onCancel }: ServerSetupProps) {
@@ -26,11 +26,11 @@ export function ServerSetup({ onChosen, onCancel }: ServerSetupProps) {
     }
     setBusy(true)
     setError(null)
-    if (await isRackLogServer(url)) {
+    if (await isPrusikaServer(url)) {
       onChosen(url)
     } else {
       setError(
-        'Unter dieser Adresse antwortet kein RackLog-Server. Prüfe die Adresse und deine Verbindung.',
+        'Unter dieser Adresse antwortet kein Prusika-Server. Prüfe die Adresse und deine Verbindung.',
       )
       setBusy(false)
     }
@@ -40,9 +40,9 @@ export function ServerSetup({ onChosen, onCancel }: ServerSetupProps) {
     <main className="login">
       <section className="login-hero" aria-hidden="true">
         <span className="login-mark">
-          <Icon name="racklog" size={44} />
+          <Icon name="prusika" size={44} />
         </span>
-        <p className="login-brand">RackLog</p>
+        <p className="login-brand">Prusika</p>
         <p className="login-tagline">PSA erfassen, prüfen und dokumentieren</p>
       </section>
 
@@ -51,7 +51,7 @@ export function ServerSetup({ onChosen, onCancel }: ServerSetupProps) {
           <header className="login-header">
             <h1>Server wählen</h1>
             <p className="muted">
-              Gib die Adresse ein, unter der du RackLog sonst im Browser öffnest.
+              Gib die Adresse ein, unter der du Prusika sonst im Browser öffnest.
             </p>
           </header>
 
@@ -62,7 +62,7 @@ export function ServerSetup({ onChosen, onCancel }: ServerSetupProps) {
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            placeholder="racklog.example.org"
+            placeholder="prusika.example.org"
             autoComplete="url"
             value={address}
             onChange={setAddress}

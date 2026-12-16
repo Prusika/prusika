@@ -21,6 +21,7 @@
 *.out
 go.work
 go.work.sum
+backend/prusika
 backend/racklog
 
 # Web

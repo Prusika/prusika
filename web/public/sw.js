@@ -1,5 +1,5 @@
 // Service worker: keeps the app itself available without a connection, so
-// RackLog opens in a hall or at the crag. On install it stores every file of
+// Prusika opens in a hall or at the crag. On install it stores every file of
 // the build, including pages and the scanner that were never opened.
 //
 // It does not touch /api. What the app knows about gear without a connection
@@ -8,7 +8,7 @@
 // Never read: vite.config.ts replaces it with a hash of the build, so a new build
 // installs a new worker and stores its files.
 const _BUILD = '__BUILD__'
-const CACHE = 'racklog-shell-v2'
+const CACHE = 'prusika-shell-v2'
 
 async function precache() {
   const response = await fetch('/precache.json', { cache: 'no-store' })

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RackLog/racklog/backend/models"
+	"github.com/Prusika/prusika/backend/models"
 )
 
 // part is an entry of the parts list of a material type request.

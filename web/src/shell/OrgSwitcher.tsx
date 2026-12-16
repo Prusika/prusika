@@ -97,7 +97,7 @@ export function OrgSwitcher({ current, sub }: OrgSwitcherProps) {
               </span>
             )}
             <span className="org-switcher-text">
-              <span className="org-switcher-name">{current?.name ?? 'RackLog'}</span>
+              <span className="org-switcher-name">{current?.name ?? 'Prusika'}</span>
               <span className="org-switcher-role">
                 {current ? roleLabel[current.role] : 'Organisation wählen'}
               </span>

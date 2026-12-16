@@ -11,7 +11,7 @@ export interface IconProps {
   className?: string
 }
 
-/** An icon as inline SVG: Material Symbols, or one of RackLog's own line icons. It takes the current text color. */
+/** An icon as inline SVG: Material Symbols, or one of Prusika's own line icons. It takes the current text color. */
 export function Icon({ name, size = 24, filled = false, label, className }: IconProps) {
   const shared = {
     className: className ? `md-icon ${className}` : 'md-icon',

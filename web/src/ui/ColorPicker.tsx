@@ -25,7 +25,7 @@ function inkOn(hex: string): string {
 }
 
 /**
- * A row of seed colors for a theme: "Standard" (the RackLog teal, stored as
+ * A row of seed colors for a theme: "Standard" (the Prusika teal, stored as
  * ""), presets, and a custom color from the system color dialog. Arrow keys
  * move between the swatches like in any radio group.
  */

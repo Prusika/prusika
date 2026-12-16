@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/RackLog/racklog/backend/models"
+	"github.com/Prusika/prusika/backend/models"
 )
 
 // reportPDFOrganization registers an organization of its own, so that its

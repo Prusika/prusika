@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RackLog/racklog/backend/models"
+	"github.com/Prusika/prusika/backend/models"
 )
 
 // pdfText returns the content of the PDF's streams, inflated where they

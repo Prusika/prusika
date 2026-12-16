@@ -19,7 +19,7 @@ export interface LoginProps {
 
 /**
  * The page for visitors who are not signed in: the sign-in form beside what
- * RackLog is. It also creates accounts: with an invitation the new user joins
+ * Prusika is. It also creates accounts: with an invitation the new user joins
  * that organization, with a platform invitation they register without one
  * (and choose on the next page), otherwise they start an organization of
  * their own (only where the installation allows open registration).
@@ -128,9 +128,9 @@ export function Login({ invitation, platformInvitation = null, onLoggedIn, onCha
     <main className="login">
       <section className="login-hero" aria-hidden="true">
         <span className="login-mark">
-          <Icon name="racklog" size={44} />
+          <Icon name="prusika" size={44} />
         </span>
-        <p className="login-brand">RackLog</p>
+        <p className="login-brand">Prusika</p>
         <p className="login-tagline">PSA erfassen, prüfen und dokumentieren</p>
       </section>
 
@@ -168,7 +168,7 @@ export function Login({ invitation, platformInvitation = null, onLoggedIn, onCha
           )}
           {platformInvited && (
             <Notice>
-              Du bist zu RackLog eingeladen.{' '}
+              Du bist zu Prusika eingeladen.{' '}
               {platformInvite.can_create_organizations
                 ? 'Nach der Registrierung kannst du eine eigene Organisation anlegen oder einer beitreten.'
                 : 'Nach der Registrierung trittst du mit einem Einladungslink einer Organisation bei.'}

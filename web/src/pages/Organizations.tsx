@@ -50,7 +50,7 @@ export function Organizations() {
   if (me.organizations.length === 0) {
     return (
       <>
-        <PageHeader title="Willkommen bei RackLog" />
+        <PageHeader title="Willkommen bei Prusika" />
         <NoOrganization canCreate={canCreate} onCreate={() => setCreating(true)} />
         {creating && <NewOrganizationDialog onClose={() => setCreating(false)} />}
       </>
@@ -239,7 +239,7 @@ function NoOrganization({ canCreate, onCreate }: { canCreate: boolean; onCreate:
   return (
     <div className="orgs-start">
       <p className="orgs-start-lead">
-        Material und Prüfungen gehören in RackLog immer zu einer Organisation, etwa einem
+        Material und Prüfungen gehören in Prusika immer zu einer Organisation, etwa einem
         Verein oder Betrieb. Wie möchtest du anfangen?
       </p>
       <div className={canCreate ? 'orgs-start-ways' : 'orgs-start-ways is-single'}>

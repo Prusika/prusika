@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RackLog/racklog/backend/handlers"
+	"github.com/Prusika/prusika/backend/handlers"
 )
 
 // sendFrom is send for a request without a login, coming from the given
@@ -138,7 +138,7 @@ func TestLoginAttemptsAreLimited(t *testing.T) {
 		wantStatus(t, "new password after reset", http.StatusOK, attempt(13, password))
 		wantStatus(t, "session from before the reset", http.StatusUnauthorized, sendWithCookie(http.MethodPost, "/refresh", "", cookie, nil).Code)
 
-		if _, err := handlers.ResetPassword(testDB, "nobody@racklog.test"); err == nil {
+		if _, err := handlers.ResetPassword(testDB, "nobody@prusika.test"); err == nil {
 			t.Error("resetting the password of an unknown user should fail")
 		}
 	})

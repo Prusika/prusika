@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/RackLog/racklog/backend/models"
+	"github.com/Prusika/prusika/backend/models"
 	"github.com/go-chi/chi/v5"
 )
 

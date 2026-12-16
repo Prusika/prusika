@@ -21,7 +21,7 @@ function filesIn(dir: string, base = dir): string[] {
 function precacheList(): Plugin {
   let outDir = 'dist'
   return {
-    name: 'racklog-precache',
+    name: 'prusika-precache',
     apply: 'build',
     configResolved(config) {
       outDir = config.build.outDir
@@ -59,7 +59,7 @@ export default defineConfig(({ mode }) => {
       // The dev server forwards API calls to the Go backend, so the browser
       // sees one origin and the refresh-token cookie works as in production.
       proxy: {
-        '/api': env.RACKLOG_API_URL || 'http://localhost:8080',
+        '/api': env.PRUSIKA_API_URL || 'http://localhost:8080',
       },
     },
   }

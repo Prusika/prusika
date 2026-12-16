@@ -26,10 +26,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RackLog/racklog/backend/catalog"
-	"github.com/RackLog/racklog/backend/database"
-	"github.com/RackLog/racklog/backend/handlers"
-	"github.com/RackLog/racklog/backend/models"
+	"github.com/Prusika/prusika/backend/catalog"
+	"github.com/Prusika/prusika/backend/database"
+	"github.com/Prusika/prusika/backend/handlers"
+	"github.com/Prusika/prusika/backend/models"
 )
 
 const testPassword = "test-password"
@@ -79,7 +79,7 @@ func TestMain(m *testing.M) {
 }
 
 func uniqueEmail(prefix string) string {
-	return fmt.Sprintf("%s-%d@racklog.test", prefix, time.Now().UnixNano())
+	return fmt.Sprintf("%s-%d@prusika.test", prefix, time.Now().UnixNano())
 }
 
 // send performs a request without any headers of its own.
@@ -211,7 +211,7 @@ func TestLogin(t *testing.T) {
 	if login(testEmail, "wrong") != "" {
 		t.Error("login with a wrong password returned a token")
 	}
-	if login("nobody@racklog.test", testPassword) != "" {
+	if login("nobody@prusika.test", testPassword) != "" {
 		t.Error("login with an unknown email returned a token")
 	}
 	// Email addresses are not case sensitive.

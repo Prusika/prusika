@@ -1,30 +1,31 @@
-# Puts RackLog behind a Traefik reverse proxy that runs on the same host and
+# Puts Prusika behind a Traefik reverse proxy that runs on the same host and
 # gets the HTTPS certificate. Use it together with the main file:
 #
 #   docker compose -f docker-compose.yml -f docker-compose.traefik.yml up -d
 #
 # or copy it to docker-compose.override.yml, which is picked up on its own.
 #
-# In .env, set RACKLOG_DOMAIN, COOKIE_SECURE=true and
-# RACKLOG_PORT=127.0.0.1:8080, so the port is not open past the proxy.
+# In .env, set PRUSIKA_DOMAIN, COOKIE_SECURE=true and
+# PRUSIKA_PORT=127.0.0.1:8080, so the port is not open past the proxy.
 
 services:
-  racklog:
+  prusika:
     networks: [default, proxy]
     environment:
       # Count login attempts per visitor, not per proxy. Only safe because
-      # RackLog is reached through the proxy alone.
+      # Prusika is reached through the proxy alone.
       TRUST_PROXY: "true"
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=${TRAEFIK_NETWORK:-proxy}"
-      # RACKLOG_DOMAIN_ALIAS keeps a second domain serving the same RackLog,
+      # PRUSIKA_DOMAIN_ALIAS keeps a second domain serving the same Prusika,
       # for example the old one after a move. Unset, both are the same.
-      - "traefik.http.routers.racklog.rule=Host(`${RACKLOG_DOMAIN:?set RACKLOG_DOMAIN in .env}`) || Host(`${RACKLOG_DOMAIN_ALIAS:-${RACKLOG_DOMAIN}}`)"
-      - "traefik.http.routers.racklog.entrypoints=websecure"
-      - "traefik.http.routers.racklog.tls=true"
-      - "traefik.http.routers.racklog.tls.certresolver=${TRAEFIK_CERTRESOLVER:-myresolver}"
-      - "traefik.http.services.racklog.loadbalancer.server.port=8080"
+      # The RACKLOG_ names are from before the rename and still count.
+      - "traefik.http.routers.prusika.rule=Host(`${PRUSIKA_DOMAIN:-${RACKLOG_DOMAIN:?set PRUSIKA_DOMAIN in .env}}`) || Host(`${PRUSIKA_DOMAIN_ALIAS:-${RACKLOG_DOMAIN_ALIAS:-${PRUSIKA_DOMAIN:-${RACKLOG_DOMAIN}}}}`)"
+      - "traefik.http.routers.prusika.entrypoints=websecure"
+      - "traefik.http.routers.prusika.tls=true"
+      - "traefik.http.routers.prusika.tls.certresolver=${TRAEFIK_CERTRESOLVER:-myresolver}"
+      - "traefik.http.services.prusika.loadbalancer.server.port=8080"
 
 networks:
   # The network Traefik is attached to. It must exist already.

@@ -33,7 +33,7 @@ export function AdminArea({ path }: { path: string }) {
   if (level === '') {
     return (
       <EmptyState icon="lock" title="Kein Zugriff auf die Instanzverwaltung">
-        Die Instanzverwaltung ist Administratorinnen und Administratoren dieser RackLog-Instanz vorbehalten.
+        Die Instanzverwaltung ist Administratorinnen und Administratoren dieser Prusika-Instanz vorbehalten.
       </EmptyState>
     )
   }

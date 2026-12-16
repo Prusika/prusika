@@ -1,4 +1,4 @@
-// Client for the RackLog API.
+// Client for the Prusika API.
 //
 // The access token lives in memory only. The backend also sets an HttpOnly
 // refresh-token cookie on login, which restoreSession() uses to get a new
@@ -135,7 +135,7 @@ function hadSession(): boolean {
   }
 }
 
-/** Answers that mean "no server behind the proxy", not an answer of RackLog. */
+/** Answers that mean "no server behind the proxy", not an answer of Prusika. */
 const GATEWAY_ERRORS = [502, 503, 504]
 
 /** fetch() that reports whether the server was reached and throws OfflineError if not. */

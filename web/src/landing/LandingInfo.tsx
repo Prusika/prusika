@@ -4,7 +4,7 @@ import { link } from '../route'
 import { Icon, type IconName } from '../ui'
 import './landing.css'
 
-export const GITHUB_URL = 'https://github.com/RackLog/racklog'
+export const GITHUB_URL = 'https://github.com/Prusika/prusika'
 
 const features: { icon: IconName; title: string; text: string }[] = [
   {
@@ -42,7 +42,7 @@ function GitHubMark() {
 }
 
 /**
- * What RackLog is, for visitors who are not signed in: shown beside the
+ * What Prusika is, for visitors who are not signed in: shown beside the
  * login form on wide screens and below it on phones.
  */
 export function LandingInfo() {
@@ -61,7 +61,7 @@ export function LandingInfo() {
         PSA-Verwaltung für Vereine, Kletterwälder und Betriebe
       </h2>
       <p className="landing-lead">
-        RackLog verwaltet persönliche Schutzausrüstung: Kletter- und Sicherungsmaterial
+        Prusika verwaltet persönliche Schutzausrüstung: Kletter- und Sicherungsmaterial
         erfassen, Prüfungen festhalten und die Prüfhistorie jedes Teils nachweisen.
       </p>
 
@@ -83,7 +83,7 @@ export function LandingInfo() {
         <div className="landing-fact">
           <Icon name="shield" size={20} />
           <p>
-            <strong>Selbst betreiben.</strong> RackLog läuft auf eurem eigenen Server, per Docker
+            <strong>Selbst betreiben.</strong> Prusika läuft auf eurem eigenen Server, per Docker
             Compose mit PostgreSQL. Eure Daten bleiben bei euch.
           </p>
         </div>
@@ -96,7 +96,7 @@ export function LandingInfo() {
         </div>
       </div>
 
-      <nav className="landing-links" aria-label="Mehr über RackLog">
+      <nav className="landing-links" aria-label="Mehr über Prusika">
         <a className="landing-link" href={GITHUB_URL} target="_blank" rel="noreferrer">
           <GitHubMark />
           GitHub

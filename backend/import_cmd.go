@@ -8,16 +8,16 @@ import (
 	"io"
 	"os"
 
-	"github.com/RackLog/racklog/backend/database"
-	"github.com/RackLog/racklog/backend/legacyimport"
+	"github.com/Prusika/prusika/backend/database"
+	"github.com/Prusika/prusika/backend/legacyimport"
 )
 
 // importCommand is the first argument that starts an import instead of the server.
 const importCommand = "import-rfidmanager"
 
-// runLegacyImport imports a dump of RFIDmanager, the predecessor of RackLog:
+// runLegacyImport imports a dump of RFIDmanager, the predecessor of Prusika:
 //
-//	racklog import-rfidmanager [-owner EMAIL] [-dry-run] DUMP.sql.gz
+//	prusika import-rfidmanager [-owner EMAIL] [-dry-run] DUMP.sql.gz
 //
 // DUMP may be "-" to read from standard input.
 func runLegacyImport(dbDriver, dbSource string, args []string) error {
@@ -27,7 +27,7 @@ func runLegacyImport(dbDriver, dbSource string, args []string) error {
 	flags.BoolVar(&opts.DryRun, "dry-run", false, "check the dump and report what would be imported, without keeping it")
 	flags.BoolVar(&opts.AllowDuplicateNames, "allow-duplicate-names", false, "import even if an organization of the same name exists already")
 	flags.Usage = func() {
-		fmt.Fprintf(flags.Output(), "usage: racklog %s [flags] DUMP.sql[.gz]\n\nDUMP is a plain pg_dump of an RFIDmanager database, \"-\" for standard input.\n\n", importCommand)
+		fmt.Fprintf(flags.Output(), "usage: prusika %s [flags] DUMP.sql[.gz]\n\nDUMP is a plain pg_dump of an RFIDmanager database, \"-\" for standard input.\n\n", importCommand)
 		flags.PrintDefaults()
 	}
 	if err := flags.Parse(args); err != nil {

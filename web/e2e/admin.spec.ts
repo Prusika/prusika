@@ -89,7 +89,7 @@ test('a platform invitation can be shared with a text or as a bare link', async 
   await page.goto('/#/admin/einladungen')
   await page.getByRole('button', { name: 'Einladen' }).click()
   await page.getByRole('button', { name: 'Link erzeugen' }).click()
-  await expect(page.getByLabel('Einladungstext')).toContainText('RackLog')
+  await expect(page.getByLabel('Einladungstext')).toContainText('Prusika')
   await expect(page.getByText('#/plattform-einladung/tok123')).toBeVisible()
   await page.getByRole('button', { name: 'Nur Link kopieren' }).click()
   await expect(page.getByRole('button', { name: 'Link kopiert' })).toBeVisible()

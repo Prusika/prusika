@@ -1,5 +1,5 @@
 // Package legacyimport brings the data of an RFIDmanager installation, the
-// predecessor of RackLog, into a RackLog database. It reads a plain SQL dump
+// predecessor of Prusika, into a Prusika database. It reads a plain SQL dump
 // made with pg_dump and adds every mandate as a new organization, next to
 // whatever the database already holds.
 package legacyimport

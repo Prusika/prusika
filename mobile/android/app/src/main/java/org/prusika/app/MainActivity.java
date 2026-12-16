@@ -1,4 +1,4 @@
-package org.racklog.app;
+package org.prusika.app;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

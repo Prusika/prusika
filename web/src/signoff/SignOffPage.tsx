@@ -84,9 +84,9 @@ function SignOffLink({ token }: { token: string }) {
     <main className="login sign-off-page">
       <section className="login-hero login-hero-alone" aria-hidden="true">
         <span className="login-mark">
-          <Icon name="racklog" size={44} />
+          <Icon name="prusika" size={44} />
         </span>
-        <p className="login-brand">RackLog</p>
+        <p className="login-brand">Prusika</p>
         <p className="login-tagline">PSA erfassen, prüfen und dokumentieren</p>
       </section>
 

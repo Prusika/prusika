@@ -103,12 +103,12 @@ export const iconPaths = {
 
 /**
  * Icons that are drawn as lines instead of filled shapes. Not from Material
- * Symbols: these are RackLog's own.
+ * Symbols: these are Prusika's own.
  */
 export const strokeIcons = {
-  // The RackLog mark: an HMS carabiner with a check, as in public/logo.svg,
+  // The Prusika mark: an HMS carabiner with a check, as in public/logo.svg,
   // without the coloured tile behind it.
-  racklog: {
+  prusika: {
     viewBox: '66 65 380 380',
     width: 30,
     paths: [

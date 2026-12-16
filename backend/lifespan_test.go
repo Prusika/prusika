@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RackLog/racklog/backend/models"
+	"github.com/Prusika/prusika/backend/models"
 )
 
 // datedPart is a part of a type request as the app sends it since parts

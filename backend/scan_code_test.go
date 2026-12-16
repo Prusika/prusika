@@ -6,8 +6,8 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/RackLog/racklog/backend/models"
-	"github.com/RackLog/racklog/backend/scannable"
+	"github.com/Prusika/prusika/backend/models"
+	"github.com/Prusika/prusika/backend/scannable"
 )
 
 // A manufacturer's code finds the piece with the serial number in it, when no

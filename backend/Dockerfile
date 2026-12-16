@@ -23,7 +23,7 @@ COPY backend/go.mod backend/go.sum ./
 RUN go mod download
 
 COPY backend/ ./
-RUN CGO_ENABLED=1 GOOS=linux go build -buildvcs=false -o /out/racklog .
+RUN CGO_ENABLED=1 GOOS=linux go build -buildvcs=false -o /out/prusika .
 
 FROM debian:trixie-slim
 
@@ -31,11 +31,11 @@ WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 
-COPY --from=api /out/racklog ./racklog
+COPY --from=api /out/prusika ./prusika
 COPY --from=web /src/dist ./web
 
 RUN mkdir -p /app/data /app/export /app/input
 
 EXPOSE 8080
 
-CMD ["./racklog"]
+CMD ["./prusika"]

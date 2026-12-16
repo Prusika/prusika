@@ -5,7 +5,7 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>RackLog</string>
+    <string>Prusika</string>
     <key>CFBundleExecutable</key>
     <string>$(EXECUTABLE_NAME)</string>
     <key>CFBundleIdentifier</key>
@@ -23,9 +23,9 @@
     <key>LSRequiresIPhoneOS</key>
     <true/>
     <key>NSCameraUsageDescription</key>
-    <string>RackLog nutzt die Kamera, um QR- und Data-Matrix-Codes auf deinem Material zu scannen.</string>
+    <string>Prusika nutzt die Kamera, um QR- und Data-Matrix-Codes auf deinem Material zu scannen.</string>
     <key>NFCReaderUsageDescription</key>
-    <string>RackLog liest NFC-Tags, um Material zu erkennen.</string>
+    <string>Prusika liest NFC-Tags, um Material zu erkennen.</string>
     <key>UIApplicationSceneManifest</key>
     <dict>
       <key>UIApplicationSupportsMultipleScenes</key>

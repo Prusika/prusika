@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/RackLog/racklog/backend/scannable"
+	"github.com/Prusika/prusika/backend/scannable"
 )
 
 // ImportScannable imports the inventory export of Scannable: a multipart

@@ -1,4 +1,4 @@
-# RackLog mobile
+# Prusika mobile
 
 The native iOS and Android app: a [Capacitor](https://capacitorjs.com) shell
 that carries the built web app from `../web` and shows it in a web view.
@@ -18,7 +18,7 @@ that carries the built web app from `../web` and shows it in a web view.
   starts anywhere. Gear and waiting inspections come from the same offline
   store as in the browser (`web/src/offline`).
 - **One app for every installation.** On first start the app asks for the
-  address of the RackLog server (`web/src/server.ts`, `ServerSetup.tsx`). The
+  address of the Prusika server (`web/src/server.ts`, `ServerSetup.tsx`). The
   sign-in screen shows the server and lets the user change it.
 
 The camera scanner is the same WebAssembly scanner as in the browser. It is
@@ -80,7 +80,7 @@ After changing anything in `../web`, run `npm run sync` again.
   `TAG` session format; without the capability the app will not sign. To try
   the app without NFC, clear *Code Signing Entitlements* in the build
   settings.
-- The bundle ID is `org.racklog.app` (`capacitor.config.ts` and the Xcode
+- The bundle ID is `org.prusika.app` (`capacitor.config.ts` and the Xcode
   project). Change both if you publish under your own account.
 
 ## Keeping web and mobile in step

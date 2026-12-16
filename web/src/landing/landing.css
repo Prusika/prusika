@@ -1,4 +1,4 @@
-/* What RackLog is, on the login page. On phones it follows the form; from
+/* What Prusika is, on the login page. On phones it follows the form; from
    840 px it fills the brand panel beside it (see .login in shell.css). */
 
 .landing-info {
@@ -139,7 +139,7 @@
   color: var(--md-primary);
 }
 
-/* Who develops RackLog: the same on every installation, set apart from the
+/* Who develops Prusika: the same on every installation, set apart from the
    operator's Impressum above it. */
 .imprint-about {
   display: grid;

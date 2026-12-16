@@ -1,4 +1,4 @@
-module github.com/RackLog/racklog/backend
+module github.com/Prusika/prusika/backend
 
 go 1.27
 

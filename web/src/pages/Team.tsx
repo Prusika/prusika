@@ -452,7 +452,7 @@ function InviteDialog({ roles, onClose }: InviteDialogProps) {
         <InviteShare
           url={created}
           title={`Einladung zu ${organization.name}`}
-          text={`Hallo,\n\ndu bist eingeladen, der Organisation „${organization.name}“ in RackLog als ${roleLabel[role]} beizutreten. Öffne dazu diesen Link (14 Tage und einmal gültig):`}
+          text={`Hallo,\n\ndu bist eingeladen, der Organisation „${organization.name}“ in Prusika als ${roleLabel[role]} beizutreten. Öffne dazu diesen Link (14 Tage und einmal gültig):`}
         />
       </Modal>
     )

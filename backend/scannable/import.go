@@ -10,8 +10,8 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/RackLog/racklog/backend/catalog"
-	"github.com/RackLog/racklog/backend/productcode"
+	"github.com/Prusika/prusika/backend/catalog"
+	"github.com/Prusika/prusika/backend/productcode"
 )
 
 // Options control an import.

@@ -13,9 +13,9 @@ import (
 	"testing"
 	"unicode"
 
-	"github.com/RackLog/racklog/backend/catalog"
-	"github.com/RackLog/racklog/backend/models"
-	"github.com/RackLog/racklog/backend/scannable"
+	"github.com/Prusika/prusika/backend/catalog"
+	"github.com/Prusika/prusika/backend/models"
+	"github.com/Prusika/prusika/backend/scannable"
 )
 
 var scannableHeader = []string{"Serial Number", "Status", "Batch Number", "Alternative ID", "Item", "ID", "Link",

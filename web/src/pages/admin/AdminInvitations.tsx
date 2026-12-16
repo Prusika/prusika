@@ -187,8 +187,8 @@ function CreateDialog({ onClose }: { onClose: (created: boolean) => void }) {
         <p>Gültig bis {formatDate(created.expires_at)}, einmal verwendbar. Du siehst den Link nur jetzt.</p>
         <InviteShare
           url={platformInvitationUrl(created.token ?? '')}
-          title="Einladung zu RackLog"
-          text={`Hallo,\n\ndu bist eingeladen, dir ein Konto bei RackLog anzulegen, um Sicherheitsausrüstung und ihre Prüfungen zu verwalten. ${purpose} Registriere dich über diesen Link:`}
+          title="Einladung zu Prusika"
+          text={`Hallo,\n\ndu bist eingeladen, dir ein Konto bei Prusika anzulegen, um Sicherheitsausrüstung und ihre Prüfungen zu verwalten. ${purpose} Registriere dich über diesen Link:`}
         />
       </Modal>
     )

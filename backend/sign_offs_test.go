@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RackLog/racklog/backend/handlers"
-	"github.com/RackLog/racklog/backend/models"
+	"github.com/Prusika/prusika/backend/handlers"
+	"github.com/Prusika/prusika/backend/models"
 )
 
 // signOffSetup is an organization of its own with gear checked in March 2024:
@@ -234,7 +234,7 @@ func TestSignOffThroughTheLink(t *testing.T) {
 	rec := send(http.MethodGet, "/sign-off-links/lookup?token="+s.Token, "", 0, nil)
 	wantStatus(t, "lookup", http.StatusOK, rec.Code)
 	body := rec.Body.String()
-	for _, leak := range []string{"check_id", "material_id", `"id"`, "organization_id", "@racklog.test", "token"} {
+	for _, leak := range []string{"check_id", "material_id", `"id"`, "organization_id", "@prusika.test", "token"} {
 		if strings.Contains(body, leak) {
 			t.Errorf("the public lookup must not show %s: %s", leak, body)
 		}

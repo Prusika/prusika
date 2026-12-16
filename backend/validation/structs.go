@@ -1,6 +1,6 @@
 package validation
 
-import "github.com/RackLog/racklog/backend/models"
+import "github.com/Prusika/prusika/backend/models"
 
 // LoginRequest defines the shape of the login request body
 type LoginRequest struct {

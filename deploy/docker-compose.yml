@@ -1,9 +1,13 @@
-# RackLog: API, PostgreSQL and a weekly database backup.
+# Prusika: API, PostgreSQL and a weekly database backup.
 #
 #   cp .env.example .env    # then fill in the secrets
 #   docker compose up -d
 #
 # All secrets come from .env. Nothing in this file is a usable default.
+#
+# Prusika was called RackLog until December 2026. The default database name and
+# user and the volume names stay as they were, so existing data is found, and
+# settings in .env that start with RACKLOG_ still count.
 
 services:
   postgres:
@@ -24,7 +28,7 @@ services:
       timeout: 5s
       retries: 5
 
-  racklog:
+  prusika:
     build:
       context: ..
       dockerfile: backend/Dockerfile
@@ -45,11 +49,11 @@ services:
       # Set: robots.txt, sitemap.xml and the canonical address for search engines.
       PUBLIC_URL: ${PUBLIC_URL:-}
       # Shown in the admin overview.
-      RACKLOG_VERSION: ${RACKLOG_VERSION:-}
+      PRUSIKA_VERSION: ${PRUSIKA_VERSION:-${RACKLOG_VERSION:-}}
       # The backups, read-only, for the time of the last one in the admin overview.
       BACKUP_DIR_IN_APP: /backups
     ports:
-      - "${RACKLOG_PORT:-8080}:8080"
+      - "${PRUSIKA_PORT:-${RACKLOG_PORT:-8080}}:8080"
     volumes:
       - racklog_export:/app/export
       - racklog_input:/app/input

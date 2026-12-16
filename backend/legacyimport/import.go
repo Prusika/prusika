@@ -42,7 +42,7 @@ type Result struct {
 }
 
 // Run imports a dump in one transaction: either all of it arrives or nothing.
-// The database must already have the RackLog schema.
+// The database must already have the Prusika schema.
 func Run(ctx context.Context, db *sql.DB, dump Dump, opts Options) (*Result, error) {
 	if dump["mandates"] == nil || dump["material"] == nil {
 		return nil, errors.New("this is not an RFIDmanager dump: it has no mandates or no material table")
@@ -200,7 +200,7 @@ func (im *importer) gear(Options) error {
 	}
 	defer insert.Close()
 
-	// RackLog finds gear by tag without regard to case, so two tags that
+	// Prusika finds gear by tag without regard to case, so two tags that
 	// differ only in case or surrounding spaces must not arrive side by side.
 	type tagKey struct {
 		org *Organization
@@ -274,7 +274,7 @@ func (im *importer) checks(Options) error {
 		}
 		result, _ := row.Get("result")
 		if result != "Passed" && result != "Discarded" {
-			return fmt.Errorf("check %s has the result %q, RackLog knows only Passed and Discarded", oldID, result)
+			return fmt.Errorf("check %s has the result %q, Prusika knows only Passed and Discarded", oldID, result)
 		}
 		if _, err := insert.ExecContext(im.ctx, material.id, row.nullable("date"), result, material.org.ID); err != nil {
 			return fmt.Errorf("check %s: %w", oldID, err)
@@ -285,7 +285,7 @@ func (im *importer) checks(Options) error {
 }
 
 func (im *importer) materialGroups(Options) error {
-	// A group in RackLog needs at least two members.
+	// A group in Prusika needs at least two members.
 	members := map[string]int{}
 	for _, row := range im.dump.rows("material_group_members") {
 		group, _ := row.Get("group_id")
@@ -340,7 +340,7 @@ var (
 )
 
 // convertProductionDate turns RFIDmanager's "MM-YYYY" (also seen: "MM/YYYY")
-// into RackLog's "YYYY-MM".
+// into Prusika's "YYYY-MM".
 func convertProductionDate(value string) (string, bool) {
 	value = strings.TrimSpace(value)
 	var year, month string

@@ -1,4 +1,4 @@
-// Data shapes of the RackLog API. They mirror backend/models and
+// Data shapes of the Prusika API. They mirror backend/models and
 // backend/validation, so the field names are the JSON names used on the wire.
 
 /** What a member may do in an organization, from most to least. */

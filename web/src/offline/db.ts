@@ -1,10 +1,13 @@
-// A small promise wrapper around IndexedDB for what RackLog keeps on the
+// A small promise wrapper around IndexedDB for what Prusika keeps on the
 // device: answers of the API to read without a connection, the gear of each
 // organization, and inspections that still have to reach the server.
 //
 // Where IndexedDB is missing or blocked (some private windows), reads find
 // nothing and writes are dropped, so the app works as it does online only.
 
+// The name from before the rename to Prusika. It stays, as do the keys in
+// localStorage that start with "racklog.": under a new name, inspections that
+// still have to reach the server would be lost.
 const NAME = 'racklog-offline'
 const VERSION = 2
 

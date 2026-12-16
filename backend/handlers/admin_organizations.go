@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/RackLog/racklog/backend/models"
-	"github.com/RackLog/racklog/backend/validation"
+	"github.com/Prusika/prusika/backend/models"
+	"github.com/Prusika/prusika/backend/validation"
 	"github.com/lib/pq"
 )
 
@@ -356,7 +356,7 @@ func AdminOverview(getDB func() *sql.DB) http.HandlerFunc {
 			return
 		}
 
-		o.System.Version = racklogVersion
+		o.System.Version = prusikaVersion
 		o.System.LastBackupAt = lastBackup(backupDir)
 		writeJSON(w, http.StatusOK, o)
 	}

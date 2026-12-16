@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/RackLog/racklog/backend/handlers"
-	"github.com/RackLog/racklog/backend/models"
+	"github.com/Prusika/prusika/backend/handlers"
+	"github.com/Prusika/prusika/backend/models"
 )
 
 // samplePNG is a small valid image.

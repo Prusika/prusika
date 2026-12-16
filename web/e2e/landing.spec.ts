@@ -1,5 +1,5 @@
 // The page for visitors who are not signed in: sign-in and registration
-// beside what RackLog is, with the link to the source on GitHub.
+// beside what Prusika is, with the link to the source on GitHub.
 
 import { expect, test } from '@playwright/test'
 import { createAccount, PASSWORD, unique } from './helpers'
@@ -12,7 +12,7 @@ test('the landing page combines the login with infos and the GitHub link', async
   await expect(page.getByText('Selbst betreiben.', { exact: false })).toBeVisible()
   await expect(page.getByText('Source-available.', { exact: false })).toBeVisible()
   const github = page.getByRole('link', { name: 'GitHub' })
-  await expect(github).toHaveAttribute('href', 'https://github.com/RackLog/racklog')
+  await expect(github).toHaveAttribute('href', 'https://github.com/Prusika/prusika')
   await expect(github).toHaveAttribute('target', '_blank')
 })
 
@@ -52,7 +52,7 @@ test('a platform invitation registers without an organization and lands on step 
     await route.continue()
   })
   await page.goto(`/#/plattform-einladung/${token}`)
-  await expect(page.getByText('Du bist zu RackLog eingeladen.', { exact: false })).toBeVisible()
+  await expect(page.getByText('Du bist zu Prusika eingeladen.', { exact: false })).toBeVisible()
   await expect(page.getByLabel('Name deiner Organisation')).toHaveCount(0)
   await page.getByLabel('Dein Name').fill('Pia Plattform')
   await page.getByLabel('E-Mail-Adresse').fill(`${unique('pia')}@example.test`)
@@ -65,7 +65,7 @@ test('a platform invitation registers without an organization and lands on step 
 test('an unknown password link says so and leads back', async ({ page }) => {
   await page.goto(`/#/passwort/${unique('unbekannt')}`)
   await expect(page.getByRole('heading', { name: 'Link nicht mehr gültig' })).toBeVisible()
-  await page.getByRole('button', { name: 'Weiter zu RackLog' }).click()
+  await page.getByRole('button', { name: 'Weiter zu Prusika' }).click()
   await expect(page.getByLabel('E-Mail-Adresse')).toBeVisible()
 })
 
@@ -96,11 +96,11 @@ test('the Impressum is linked from the landing page and readable without signing
   await expect(page.getByText('Musterweg 1, 12345 Musterstadt')).toBeVisible()
   await expect(page.getByRole('link', { name: 'kontakt@example.test' })).toHaveAttribute('href', 'mailto:kontakt@example.test')
   await expect(page.getByRole('link', { name: 'https://example.test' })).toHaveAttribute('target', '_blank')
-  // Below it, the same on every installation: who develops RackLog.
-  const about = page.getByRole('region', { name: 'Über RackLog' })
+  // Below it, the same on every installation: who develops Prusika.
+  const about = page.getByRole('region', { name: 'Über Prusika' })
   await expect(about).toContainText('Mark Nilges (NitroTech)')
-  await expect(about.getByRole('link', { name: 'Quellcode auf GitHub' })).toHaveAttribute('href', 'https://github.com/RackLog/racklog')
-  await page.getByRole('button', { name: 'Zurück zu RackLog' }).click()
+  await expect(about.getByRole('link', { name: 'Quellcode auf GitHub' })).toHaveAttribute('href', 'https://github.com/Prusika/prusika')
+  await page.getByRole('button', { name: 'Zurück zu Prusika' }).click()
   await expect(page.getByRole('heading', { name: 'Anmelden' })).toBeVisible()
 })
 
@@ -109,7 +109,7 @@ test('an Impressum that cannot be loaded is not passed off as missing', async ({
   await page.goto('/#/impressum')
   await expect(page.getByText('Das Impressum konnte nicht geladen werden.', { exact: false })).toBeVisible()
   await expect(page.getByText('kein Impressum hinterlegt', { exact: false })).toHaveCount(0)
-  await expect(page.getByRole('region', { name: 'Über RackLog' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Über Prusika' })).toBeVisible()
 })
 
 test('without an Impressum there is no link', async ({ page }) => {

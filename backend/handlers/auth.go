@@ -25,8 +25,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/RackLog/racklog/backend/models"
-	"github.com/RackLog/racklog/backend/validation"
+	"github.com/Prusika/prusika/backend/models"
+	"github.com/Prusika/prusika/backend/validation"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/lib/pq"
 	"golang.org/x/crypto/bcrypt"
@@ -64,12 +64,12 @@ var (
 	// decides whether registration is open, whatever the settings say.
 	registrationLockedByEnv bool
 	secureCookies           bool
-	// racklogVersion is the running version, for the admin overview.
-	racklogVersion string
+	// prusikaVersion is the running version, for the admin overview.
+	prusikaVersion string
 	// backupDir is where the backup container writes its dumps, read-only.
 	backupDir  string
 	trustProxy bool
-	// publicURL is the address visitors reach RackLog at, or empty. See site.go.
+	// publicURL is the address visitors reach Prusika at, or empty. See site.go.
 	publicURL string
 	// publicURLError is what is wrong with PUBLIC_URL, for ValidateConfig.
 	publicURLError error
@@ -87,9 +87,10 @@ func LoadConfig() {
 	adminPassword = os.Getenv("ADMIN_PASS")
 	allowRegistration = os.Getenv("ALLOW_REGISTRATION") == "true"
 	registrationLockedByEnv = strings.TrimSpace(os.Getenv("ALLOW_REGISTRATION")) != ""
-	racklogVersion = getEnv("RACKLOG_VERSION", "")
-	if racklogVersion == "" {
-		racklogVersion = "dev"
+	// RACKLOG_VERSION is the name from before the rename.
+	prusikaVersion = getEnv("PRUSIKA_VERSION", os.Getenv("RACKLOG_VERSION"))
+	if prusikaVersion == "" {
+		prusikaVersion = "dev"
 	}
 	backupDir = os.Getenv("BACKUP_DIR_IN_APP")
 	lastRegistrationOpen.Store(nil)
@@ -239,7 +240,7 @@ func currentOrganizationID(r *http.Request) int {
 }
 
 // ResetPassword gives a user a new random password and ends all their
-// sessions. It is for the command line: RackLog sends no email, so this is
+// sessions. It is for the command line: Prusika sends no email, so this is
 // how someone who forgot their password gets back in. The user should change
 // the password after signing in.
 func ResetPassword(db *sql.DB, email string) (password string, err error) {

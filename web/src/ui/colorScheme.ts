@@ -14,7 +14,7 @@ import {
   type DynamicColor,
 } from '@material/material-color-utilities'
 
-/** The RackLog teal. Used when an organization has no color of its own. */
+/** The Prusika teal. Used when an organization has no color of its own. */
 export const DEFAULT_SEED = '#0f766e'
 
 const HEX = /^#[0-9a-fA-F]{6}$/

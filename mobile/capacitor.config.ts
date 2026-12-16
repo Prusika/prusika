@@ -1,11 +1,11 @@
 import type { CapacitorConfig } from '@capacitor/cli'
 
 // The native shell carries the built web app (../web/dist) and shows it in a
-// web view. Which RackLog server it talks to is the user's choice on first
+// web view. Which Prusika server it talks to is the user's choice on first
 // start (web/src/server.ts), so one app works for every installation.
 const config: CapacitorConfig = {
-  appId: 'org.racklog.app',
-  appName: 'RackLog',
+  appId: 'org.prusika.app',
+  appName: 'Prusika',
   webDir: '../web/dist',
   plugins: {
     // Sends the web app's fetch() calls through the phone's own HTTP stack.

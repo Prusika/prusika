@@ -153,7 +153,7 @@ export async function waitUntilReadyForOffline(page: Page, account: Account, gea
     .poll(
       () =>
         page.evaluate(async () => {
-          const cache = await caches.open('racklog-shell-v2')
+          const cache = await caches.open('prusika-shell-v2')
           const { files } = (await (await fetch('/precache.json')).json()) as { files: string[] }
           const stored = new Set((await cache.keys()).map((request) => new URL(request.url).pathname))
           return files.filter((file) => !stored.has(file)).length

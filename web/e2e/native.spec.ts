@@ -20,10 +20,10 @@ test('asks for the server first and signs in against it', async ({ page, baseURL
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Server wählen' })).toBeVisible()
 
-  await test.step('an address without a RackLog server is refused', async () => {
+  await test.step('an address without a Prusika server is refused', async () => {
     await page.getByLabel('Adresse des Servers').fill('127.0.0.1:9')
     await page.getByRole('button', { name: 'Verbinden' }).click()
-    await expect(page.getByText('Unter dieser Adresse antwortet kein RackLog-Server')).toBeVisible()
+    await expect(page.getByText('Unter dieser Adresse antwortet kein Prusika-Server')).toBeVisible()
   })
 
   await test.step('nonsense is refused without asking the network', async () => {

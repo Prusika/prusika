@@ -1,4 +1,4 @@
-# RackLog
+# Prusika
 
 Source-available, self-hostable management for personal protective equipment
 (PPE / PSA): register climbing and safety gear, record inspections, and keep
@@ -53,9 +53,29 @@ Open `http://localhost:8080` and sign in with `ADMIN_EMAIL` and `ADMIN_PASS`.
 The API is at `/api`. The server refuses to start without a `JWT_SECRET` of at
 least 32 characters.
 
+### Upgrade from RackLog
+
+Prusika was called RackLog until December 2026. The data stays where it is:
+the database, its user and the volumes keep their names, and settings in
+`.env` that start with `RACKLOG_` still count. The service in Docker Compose
+is now called `prusika`, so remove the old container on the first start, or it
+keeps the port:
+
+```bash
+docker compose up -d --build --remove-orphans
+```
+
+Does the installation still run PostgreSQL 17? Then do not run this command, it
+would start with an empty database. Follow the next section instead, which also
+removes the old container.
+
+If you copied `docker-compose.traefik.yml` to `docker-compose.override.yml`,
+copy it again. Commands that name the service or the program change too, for
+example `docker compose exec prusika ./prusika reset-password EMAIL`.
+
 ### Upgrade PostgreSQL
 
-RackLog runs on PostgreSQL 19. Installations set up before December 2026 keep
+Prusika runs on PostgreSQL 19. Installations set up before December 2026 keep
 their data in PostgreSQL 17, in the volume `postgres_data`. A new major
 version of PostgreSQL cannot read the data of an older one, so the data moves
 over as a dump, into a new volume called `postgresql`. The old volume is left
@@ -68,7 +88,7 @@ docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB
 ```
 
 ```bash
-docker compose down
+docker compose down --remove-orphans
 ```
 
 Update to the new version, start only the database, read the dump into it and
@@ -103,7 +123,7 @@ back to the old version and start from the top.
   creates, edits and inspects gear. A *viewer* can only look and download
   reports.
 - **New members** join through an invitation link that an admin creates under
-  "Team". RackLog does not send email; pass the link on yourself.
+  "Team". Prusika does not send email; pass the link on yourself.
 - **Open registration** is off by default. It is switched in the admin area,
   unless `ALLOW_REGISTRATION` is set to `true` or `false`, which then decides.
 
@@ -133,7 +153,7 @@ organization cannot be deleted. Everything an admin does is in the log.
 **Platform invitations** let one person register while registration is
 closed, without joining an organization, optionally with the right to create
 one. **Password links** let a user who forgot their password set a new one;
-they are valid for 24 hours. Both work once, and RackLog sends no email: pass
+they are valid for 24 hours. Both work once, and Prusika sends no email: pass
 the link on yourself.
 
 Upgrading from a version without users: the old "mandates" become
@@ -142,7 +162,7 @@ organizations, and the first user becomes owner of all of them.
 ## Scanning on a phone
 
 Browsers only allow camera and NFC access on pages served over HTTPS (or on
-`localhost`). To scan with a phone, put RackLog behind a reverse proxy with a
+`localhost`). To scan with a phone, put Prusika behind a reverse proxy with a
 TLS certificate. Without HTTPS the scan dialog still accepts a photo of the
 code.
 
@@ -164,7 +184,7 @@ npm install
 npm run dev
 ```
 
-It forwards `/api` to `http://localhost:8080`. Set `RACKLOG_API_URL` to use a
+It forwards `/api` to `http://localhost:8080`. Set `PRUSIKA_API_URL` to use a
 different backend.
 
 ## Configuration
@@ -175,10 +195,10 @@ different backend.
 | `ADMIN_EMAIL`        | Email of the first user                              | `admin@localhost` |
 | `ADMIN_PASS`         | Password of the first user, only used once           |                   |
 | `ALLOW_REGISTRATION` | `true`/`false` fixes open registration; empty leaves it to the admin area | empty |
-| `RACKLOG_VERSION`    | Version shown in the admin overview                  | `dev`             |
+| `PRUSIKA_VERSION`    | Version shown in the admin overview                  | `dev`             |
 | `BACKUP_DIR_IN_APP`  | Backup folder (read-only) for the last backup time   |                   |
 | `COOKIE_SECURE`      | `true` when served over HTTPS                        | `false`           |
-| `PUBLIC_URL`         | Address like `https://racklog.example.com`; serves `robots.txt` and `sitemap.xml` for search engines | empty |
+| `PUBLIC_URL`         | Address like `https://prusika.example.com`; serves `robots.txt` and `sitemap.xml` for search engines | empty |
 | `DB_DRIVER`          | Database driver, use `postgres`                      | `sqlite3`         |
 | `DB_SOURCE`          | Database connection string                           |                   |
 | `PORT`               | Port the API listens on                              | `8080`            |
@@ -217,11 +237,11 @@ The API tests need a PostgreSQL database. They register users and
 organizations of their own and remove them afterwards. Without `TEST_DATABASE_URL` they are skipped.
 
 ```bash
-docker run -d --name racklog-testdb -e POSTGRES_PASSWORD=test -e POSTGRES_DB=racklog_test -p 127.0.0.1:55432:5432 postgres:19
+docker run -d --name prusika-testdb -e POSTGRES_PASSWORD=test -e POSTGRES_DB=prusika_test -p 127.0.0.1:55432:5432 postgres:19
 ```
 
 ```bash
-cd backend && TEST_DATABASE_URL="host=127.0.0.1 port=55432 user=postgres password=test dbname=racklog_test sslmode=disable" go test ./...
+cd backend && TEST_DATABASE_URL="host=127.0.0.1 port=55432 user=postgres password=test dbname=prusika_test sslmode=disable" go test ./...
 ```
 
 The web app has integration tests in `web/e2e`: a real browser
@@ -232,7 +252,7 @@ signing out) and the server choice of the native app. Playwright starts the
 server itself; the first run needs `npx playwright install chromium`.
 
 ```bash
-cd web && TEST_DATABASE_URL="host=127.0.0.1 port=55432 user=postgres password=test dbname=racklog_test sslmode=disable" npm run e2e
+cd web && TEST_DATABASE_URL="host=127.0.0.1 port=55432 user=postgres password=test dbname=prusika_test sslmode=disable" npm run e2e
 ```
 
 `npm run build` and `npm run lint` in `web/` check types and common mistakes.
@@ -241,7 +261,7 @@ cd web && TEST_DATABASE_URL="host=127.0.0.1 port=55432 user=postgres password=te
 
 - The schema migrations use PostgreSQL syntax, so SQLite does not work.
 - No email, so a forgotten password is reset on the server with
-  `racklog reset-password EMAIL`. No way to delete an account or an
+  `prusika reset-password EMAIL`. No way to delete an account or an
   organization from the app.
 - Offline, only inspections can be recorded; everything else needs the
   server. The offline flow is covered by the integration tests in a desktop
@@ -250,17 +270,17 @@ cd web && TEST_DATABASE_URL="host=127.0.0.1 port=55432 user=postgres password=te
 
 ## License
 
-RackLog is licensed under the [Elastic License 2.0](LICENSE). The code is
+Prusika is licensed under the [Elastic License 2.0](LICENSE). The code is
 public, but this is not an open-source license in the OSI sense.
 
 In short:
 
-- **Allowed:** run RackLog yourself for your own club, gym, company or
+- **Allowed:** run Prusika yourself for your own club, gym, company or
   organization, including commercial use, and modify it for that purpose.
-- **Not allowed:** offer RackLog to others as a hosted or managed service.
-  Hosting for third parties is reserved to the RackLog project and pays for
+- **Not allowed:** offer Prusika to others as a hosted or managed service.
+  Hosting for third parties is reserved to the Prusika project and pays for
   its development and servers.
 
-Setting RackLog up for someone on their own server is fine. Running it on your
+Setting Prusika up for someone on their own server is fine. Running it on your
 servers for your customers is not. The [LICENSE](LICENSE) file is the binding
 text; this summary is not.

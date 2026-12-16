@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RackLog/racklog/backend/handlers"
-	"github.com/RackLog/racklog/backend/models"
+	"github.com/Prusika/prusika/backend/handlers"
+	"github.com/Prusika/prusika/backend/models"
 	"github.com/lib/pq"
 )
 
@@ -398,8 +398,8 @@ func createPlatformInvitation(t *testing.T, adminToken string, canCreate bool) m
 	t.Helper()
 	var inv models.PlatformInvitation
 	wantStatus(t, "create platform invitation", http.StatusCreated, callAs(t, adminToken, 0, http.MethodPost, "/admin/platform-invitations",
-		map[string]any{"can_create_organizations": canCreate, "note": "Test invitation", "email": "Guest@Racklog.test"}, &inv))
-	if inv.Token == "" || inv.Status != "open" || inv.Email != "guest@racklog.test" {
+		map[string]any{"can_create_organizations": canCreate, "note": "Test invitation", "email": "Guest@Prusika.test"}, &inv))
+	if inv.Token == "" || inv.Status != "open" || inv.Email != "guest@prusika.test" {
 		t.Fatalf("new platform invitation: %+v", inv)
 	}
 	return inv
@@ -441,7 +441,7 @@ func TestPlatformInvitations(t *testing.T) {
 	plain := createPlatformInvitation(t, adminToken, false)
 	var info models.PlatformInvitationInfo
 	wantStatus(t, "lookup", http.StatusOK, callAs(t, "", 0, http.MethodGet, "/platform-invitations/lookup?token="+plain.Token, nil, &info))
-	if info.CanCreateOrganizations || info.Email != "guest@racklog.test" {
+	if info.CanCreateOrganizations || info.Email != "guest@prusika.test" {
 		t.Errorf("lookup: %+v", info)
 	}
 	me, code := registerWithPlatformInvitation(plain.Token, "")
@@ -630,9 +630,9 @@ func TestImprint(t *testing.T) {
 
 func TestAdminOverviewAndOrganizationDelete(t *testing.T) {
 	dir := t.TempDir()
-	os.WriteFile(filepath.Join(dir, "racklog_backup_1.sql.gz"), []byte("x"), 0o600)
+	os.WriteFile(filepath.Join(dir, "prusika_backup_1.sql.gz"), []byte("x"), 0o600)
 	withEnv(t, "BACKUP_DIR_IN_APP", dir)
-	withEnv(t, "RACKLOG_VERSION", "1.2.3")
+	withEnv(t, "PRUSIKA_VERSION", "1.2.3")
 	adminToken, _ := newAdmin(t, "overview-admin")
 
 	var o models.InstanceOverview

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/RackLog/racklog/backend/models"
+	"github.com/Prusika/prusika/backend/models"
 )
 
 func TestRepairReportRows(t *testing.T) {

@@ -1,7 +1,7 @@
-// Where the API lives. In the browser the app is served by the RackLog
+// Where the API lives. In the browser the app is served by the Prusika
 // server itself, so requests go to "/api" of the same address. The native
 // app (the Capacitor shell in /mobile) carries its own copy of the web app,
-// so the user tells it once which RackLog server to talk to.
+// so the user tells it once which Prusika server to talk to.
 
 import { Capacitor } from '@capacitor/core'
 
@@ -18,7 +18,7 @@ function stored(): string {
   }
 }
 
-/** The address of the chosen server, like "https://racklog.example.org"; "" in the browser. */
+/** The address of the chosen server, like "https://prusika.example.org"; "" in the browser. */
 export const serverUrl = (): string => (isNative() ? stored() : '')
 
 /** Whether the user still has to choose a server (native app only). */
@@ -45,8 +45,8 @@ export function normalizeServerUrl(input: string): string | null {
   }
 }
 
-/** Whether a RackLog server answers at the address. */
-export async function isRackLogServer(url: string): Promise<boolean> {
+/** Whether a Prusika server answers at the address. */
+export async function isPrusikaServer(url: string): Promise<boolean> {
   try {
     const res = await fetch(`${url}/api/config`)
     if (!res.ok) return false

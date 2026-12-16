@@ -1,6 +1,6 @@
 # Database schema
 
-RackLog stores its data in PostgreSQL. The schema is created and upgraded on
+Prusika stores its data in PostgreSQL. The schema is created and upgraded on
 startup by `database/database.go`, which is the source of truth; this file is
 an overview.
 
@@ -259,17 +259,17 @@ and all `mandate_id` columns are renamed, and the first user (from
 
 ## Importing from RFIDmanager
 
-RFIDmanager is the predecessor of RackLog. A plain `pg_dump` of its database
+RFIDmanager is the predecessor of Prusika. A plain `pg_dump` of its database
 is imported with
 
 ```
-racklog import-rfidmanager [-owner EMAIL] [-dry-run] DUMP.sql.gz
+prusika import-rfidmanager [-owner EMAIL] [-dry-run] DUMP.sql.gz
 ```
 
 `DUMP` may be `-` for standard input, which is how it is used with Docker:
 
 ```
-docker compose exec -T racklog ./racklog import-rfidmanager -owner EMAIL - < DUMP.sql.gz
+docker compose exec -T prusika ./prusika import-rfidmanager -owner EMAIL - < DUMP.sql.gz
 ```
 
 Every mandate becomes a new organization next to the existing ones, owned by

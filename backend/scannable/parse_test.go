@@ -47,7 +47,7 @@ func TestParseSemicolons(t *testing.T) {
 
 func TestParseRefusesOtherFiles(t *testing.T) {
 	for name, file := range map[string]string{
-		"racklog csv": "tag_id;alt_name;date\n04A1B2C3D4E5F6;HMS 1;17.03.2025\n",
+		"prusika csv": "tag_id;alt_name;date\n04A1B2C3D4E5F6;HMS 1;17.03.2025\n",
 		"empty":       "",
 	} {
 		if _, err := Parse(strings.NewReader(file)); !errors.Is(err, ErrNotAnExport) {

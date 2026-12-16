@@ -4,12 +4,12 @@ import { defineConfig, devices } from '@playwright/test'
 // PostgreSQL database. Playwright starts the Go server itself, serving the
 // built web app, on a port of its own.
 //
-//   TEST_DATABASE_URL="host=127.0.0.1 port=55432 user=postgres password=test dbname=racklog_test sslmode=disable" npm run e2e
+//   TEST_DATABASE_URL="host=127.0.0.1 port=55432 user=postgres password=test dbname=prusika_test sslmode=disable" npm run e2e
 //
 // The database is the same kind the API tests use. The tests register users
 // and organizations of their own, so they do not disturb other data in it.
 
-const PORT = Number(process.env.RACKLOG_E2E_PORT ?? 18081)
+const PORT = Number(process.env.PRUSIKA_E2E_PORT ?? 18081)
 const database = process.env.TEST_DATABASE_URL
 
 if (!database) {

@@ -59,7 +59,7 @@ export function JoinPlatform({ token }: { token: string }) {
         title="Link nicht eingelöst"
         action={
           <Button variant="tonal" onClick={leave}>
-            Weiter zu RackLog
+            Weiter zu Prusika
           </Button>
         }
       >

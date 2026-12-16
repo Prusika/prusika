@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/RackLog/racklog/backend/models"
+	"github.com/Prusika/prusika/backend/models"
 	"github.com/go-chi/chi/v5"
 	"github.com/jung-kurt/gofpdf"
 	"github.com/lib/pq"
@@ -396,7 +396,7 @@ func drawSignOffSignature(pdf *gofpdf.Fpdf, tr func(string) string, s signedSign
 
 	how := "Über einen Abnahme-Link abgezeichnet"
 	if s.ByMember {
-		how = "Mit dem RackLog-Konto abgezeichnet"
+		how = "Mit dem Prusika-Konto abgezeichnet"
 	}
 	pdf.SetXY(leftMargin, sigY+pdfSignatureHeight+4)
 	pdf.SetFont("Arial", "I", 8)

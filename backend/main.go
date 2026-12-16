@@ -3,9 +3,9 @@ package main
 import (
 	"database/sql"
 	"fmt"
-	"github.com/RackLog/racklog/backend/database"
-	"github.com/RackLog/racklog/backend/handlers"
-	"github.com/RackLog/racklog/backend/models"
+	"github.com/Prusika/prusika/backend/database"
+	"github.com/Prusika/prusika/backend/handlers"
+	"github.com/Prusika/prusika/backend/models"
 	"log"
 	"mime"
 	"net/http"

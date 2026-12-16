@@ -1,8 +1,8 @@
 {
-  "name": "racklog-mobile",
+  "name": "prusika-mobile",
   "private": true,
   "version": "0.0.0",
-  "description": "Native iOS and Android shell around the RackLog web app",
+  "description": "Native iOS and Android shell around the Prusika web app",
   "scripts": {
     "build:web": "npm --prefix ../web run build",
     "sync": "npm run build:web && cap sync",

@@ -155,7 +155,7 @@ export function Gallery() {
       />
 
       <main className="gallery-main">
-        <PageHeader title="RackLog UI" subtitle="src/ui, Material 3 Expressive" />
+        <PageHeader title="Prusika UI" subtitle="src/ui, Material 3 Expressive" />
 
         <Section id="colors" title="Farbrollen">
           <div className="gallery-swatches">

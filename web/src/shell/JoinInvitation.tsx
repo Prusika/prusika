@@ -96,7 +96,7 @@ export function JoinInvitation({ token }: { token: string }) {
         title="Einladung nicht mehr gültig"
         action={
           <Button variant="tonal" onClick={() => navigate('/', { replace: true })}>
-            Weiter zu RackLog
+            Weiter zu Prusika
           </Button>
         }
       >

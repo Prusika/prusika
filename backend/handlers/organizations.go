@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/RackLog/racklog/backend/models"
-	"github.com/RackLog/racklog/backend/validation"
+	"github.com/Prusika/prusika/backend/models"
+	"github.com/Prusika/prusika/backend/validation"
 	"github.com/go-chi/chi/v5"
 )
 
