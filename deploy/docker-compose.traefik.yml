@@ -18,10 +18,11 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=${TRAEFIK_NETWORK:-proxy}"
-      # PRUSIKA_DOMAIN_ALIAS keeps a second domain serving the same Prusika,
-      # for example the old one after a move. Unset, both are the same.
+      # PRUSIKA_DOMAIN_ALIAS and PRUSIKA_DOMAIN_ALIAS_2 keep further domains
+      # serving the same Prusika, for example the old one after a move. Unset,
+      # they are the same as the main one.
       # The RACKLOG_ names are from before the rename and still count.
-      - "traefik.http.routers.prusika.rule=Host(`${PRUSIKA_DOMAIN:-${RACKLOG_DOMAIN:?set PRUSIKA_DOMAIN in .env}}`) || Host(`${PRUSIKA_DOMAIN_ALIAS:-${RACKLOG_DOMAIN_ALIAS:-${PRUSIKA_DOMAIN:-${RACKLOG_DOMAIN}}}}`)"
+      - "traefik.http.routers.prusika.rule=Host(`${PRUSIKA_DOMAIN:-${RACKLOG_DOMAIN:?set PRUSIKA_DOMAIN in .env}}`) || Host(`${PRUSIKA_DOMAIN_ALIAS:-${RACKLOG_DOMAIN_ALIAS:-${PRUSIKA_DOMAIN:-${RACKLOG_DOMAIN}}}}`) || Host(`${PRUSIKA_DOMAIN_ALIAS_2:-${PRUSIKA_DOMAIN:-${RACKLOG_DOMAIN}}}`)"
       - "traefik.http.routers.prusika.entrypoints=websecure"
       - "traefik.http.routers.prusika.tls=true"
       - "traefik.http.routers.prusika.tls.certresolver=${TRAEFIK_CERTRESOLVER:-myresolver}"
