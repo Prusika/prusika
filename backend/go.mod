@@ -8,8 +8,8 @@ require (
 	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/jung-kurt/gofpdf v1.16.2
 	github.com/lib/pq v1.12.3
-	github.com/mattn/go-sqlite3 v1.14.53
-	golang.org/x/crypto v0.61.0
+	github.com/mattn/go-sqlite3 v1.14.55
+	golang.org/x/crypto v0.62.0
 )
 
 require (
